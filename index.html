@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Corner | Store Dashboard</title>
+<style>
+:root{--ink:#26334a;--muted:#7b8799;--bg:#f6f5fb;--purple:#7357d9;--lav:#eee9ff;--line:#e9e7f1;--white:#fff;--green:#168b68}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}.app{display:flex;min-height:100vh}
+aside{width:230px;background:#292641;color:#f5f3ff;padding:25px 17px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;gap:11px;align-items:center;font-size:19px;font-weight:800;padding:0 8px}.brandmark{height:38px;width:38px;border-radius:12px;background:#8d76f1;display:grid;place-items:center;font-size:21px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#9f9bbd;padding:0 12px;margin-bottom:9px}.nav a{display:flex;gap:12px;align-items:center;color:#c5c2dc;text-decoration:none;padding:12px;border-radius:10px;font-size:13px;margin:4px 0}.nav a.active,.nav a:hover{background:#403b62;color:white}.navicon{width:20px;text-align:center}.aside-note{margin-top:auto;background:#393554;border-radius:13px;padding:15px;color:#c7c3df;font-size:11px;line-height:1.6}.aside-note strong{display:block;color:white;font-size:13px;margin-bottom:5px}
+main{flex:1;min-width:0;padding:27px 30px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.crumb{font-size:11px;color:var(--muted);margin-bottom:6px}.top h1{font-size:26px;margin:0;color:#292641}.right{display:flex;gap:10px;align-items:center}.date,.profile{background:white;border:1px solid var(--line);padding:10px 13px;border-radius:11px;font-size:12px}.profile{display:flex;align-items:center;gap:9px;font-weight:700}.avatar{width:29px;height:29px;border-radius:9px;background:var(--lav);color:var(--purple);display:grid;place-items:center}
+.hero{background:linear-gradient(110deg,#7357d9,#a18bf4);color:white;border-radius:17px;padding:23px 26px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:16px}.hero small{font-size:10px;letter-spacing:1.5px;opacity:.85}.hero h2{font-size:22px;margin:8px 0}.hero p{font-size:12px;margin:0;opacity:.88}.hero-art{font-size:62px;opacity:.3}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:15px}.metric{padding:17px}.metric-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}.metric-icon{width:33px;height:33px;border-radius:11px;background:var(--lav);display:grid;place-items:center;color:var(--purple);font-size:16px}.metric strong{display:block;font-size:24px;margin:12px 0 5px;color:#292641}.smallgreen{font-size:10px;color:var(--green)}
+.columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:17px}.panel{padding:19px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.panel h3{margin:0;font-size:15px;color:#292641}.hint{font-size:11px;color:var(--muted);margin-top:5px}.chart{height:175px;display:flex;align-items:end;gap:13px;padding:10px 5px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 42px,#f0eef6 43px)}.chartcol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar{width:min(32px,75%);background:#d8d0fb;border-radius:7px 7px 2px 2px;min-height:6px}.bar.today{background:var(--purple)}.chartcol span{font-size:10px;color:var(--muted);padding-bottom:7px}.legend{display:flex;gap:7px;align-items:center;font-size:10px;color:var(--muted);margin-top:13px}.legend i{height:8px;width:8px;border-radius:50%;background:var(--purple)}
+.products{display:flex;flex-direction:column;gap:13px}.product{display:flex;align-items:center;gap:11px}.emoji{height:39px;width:39px;background:#f3f0ff;border-radius:12px;display:grid;place-items:center;font-size:19px}.producttext{flex:1}.producttext b{display:block;font-size:12px}.producttext small{font-size:10px;color:var(--muted)}.productprice{font-size:12px;font-weight:800}.stock{font-size:10px;color:var(--green);margin-top:3px}
+.lower{margin-top:17px}.tools{display:flex;gap:9px}.search{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:11px;min-width:150px}.btn{border:0;background:var(--purple);color:white;border-radius:9px;padding:10px 13px;font-size:11px;font-weight:700;cursor:pointer}.btn:hover{background:#6045c7}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th{text-align:left;font-size:10px;letter-spacing:.6px;color:#929bae;padding:12px 9px;border-bottom:1px solid var(--line)}td{font-size:12px;padding:13px 9px;border-bottom:1px solid #f0eef5}td b{color:#292641}.pill{background:#e6f6ef;color:#168b68;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700}.empty{text-align:center;color:var(--muted);padding:24px}.footer{text-align:center;color:#a0a8b6;font-size:10px;margin-top:20px}
+.backdrop{position:fixed;inset:0;background:#201b3c88;display:none;place-items:center;padding:18px;z-index:5}.modal{background:white;padding:23px;border-radius:16px;width:min(420px,100%)}.modal h2{margin:0 0 12px;color:#292641}.modal label{display:block;font-size:11px;color:var(--muted);margin-top:12px}.modal input,.modal select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;margin-top:6px}.actions{display:flex;gap:9px;margin-top:18px}.cancel{background:#eeeaf8;color:#41395f}
+@media(max-width:980px){aside{width:190px}main{padding:22px}.metrics{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
+@media(max-width:640px){.app{display:block}aside{width:100%;padding:13px;gap:12px}.nav{display:flex;overflow:auto}.navlabel,.aside-note{display:none}.nav a{white-space:nowrap;margin:0;padding:9px}.brand{font-size:17px}.top h1{font-size:22px}.date{display:none}main{padding:15px}.hero{padding:18px}.hero h2{font-size:18px}.hero-art{font-size:43px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:20px}.panel{padding:14px}.panelhead{align-items:flex-start;flex-direction:column}.tools{width:100%}.search{flex:1;min-width:0}.profile span:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="brandmark">✎</div> Campus Corner</div>
+  <div class="nav"><div class="navlabel">STORE MENU</div>
+    <a class="active" href="#overview"><span class="navicon">▦</span> Dashboard</a>
+    <a href="#orders"><span class="navicon">▤</span> Sales & Orders</a>
+    <a href="#inventory"><span class="navicon">▧</span> Inventory</a>
+  </div>
+  <div class="aside-note"><strong>Student store demo</strong>A sample school supplies shop dashboard for your class activity. Add your own products and sales to test it.</div>
+</aside>
+<main id="overview">
+  <div class="top"><div><div class="crumb">CAMPUS CORNER / DASHBOARD</div><h1>Store overview</h1></div><div class="right"><div class="date" id="dateNow">Today</div><div class="profile"><div class="avatar">CC</div><span>Store Manager</span></div></div></div>
+  <section class="hero"><div><small>CAMPUS CORNER · SCHOOL SUPPLIES</small><h2>Everything students need, in one place.</h2><p>Track your store sales and keep your supplies organized.</p></div><div class="hero-art">✏️</div></section>
+  <section class="metrics">
+    <div class="metric"><div class="metric-top">Today's sales <span class="metric-icon">₱</span></div><strong id="todaySales">₱0.00</strong><div class="smallgreen">● Recorded today</div></div>
+    <div class="metric"><div class="metric-top">Total revenue <span class="metric-icon">↗</span></div><strong id="totalSales">₱0.00</strong><div class="smallgreen">● All transactions</div></div>
+    <div class="metric"><div class="metric-top">Items sold <span class="metric-icon">▧</span></div><strong id="itemsSold">0</strong><div class="smallgreen">● Total quantity</div></div>
+    <div class="metric"><div class="metric-top">Orders <span class="metric-icon">▤</span></div><strong id="orderCount">0</strong><div class="smallgreen">● Completed orders</div></div>
+  </section>
+  <section class="columns">
+    <div class="panel"><div class="panelhead"><div><h3>Weekly sales</h3><div class="hint">Revenue from recorded orders</div></div></div><div class="chart" id="chart"></div><div class="legend"><i></i> Sales revenue</div></div>
+    <div class="panel" id="inventory"><div class="panelhead"><div><h3>Popular supplies</h3><div class="hint">Sample product prices</div></div></div>
+      <div class="products">
+        <div class="product"><div class="emoji">📓</div><div class="producttext"><b>Notebook</b><small>School essentials</small></div><div class="productprice">₱35.00</div></div>
+        <div class="product"><div class="emoji">✏️</div><div class="producttext"><b>Pencil</b><small>Writing supplies</small></div><div class="productprice">₱8.00</div></div>
+        <div class="product"><div class="emoji">🖊️</div><div class="producttext"><b>Ballpen</b><small>Blue ink</small></div><div class="productprice">₱12.00</div></div>
+        <div class="product"><div class="emoji">📏</div><div class="producttext"><b>Ruler</b><small>School tools</small></div><div class="productprice">₱15.00</div></div>
+        <div class="product"><div class="emoji">🧽</div><div class="producttext"><b>Eraser</b><small>Study supplies</small></div><div class="productprice">₱10.00</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="panel lower" id="orders"><div class="panelhead"><div><h3>Recent orders</h3><div class="hint">Latest sales recorded in your store</div></div><div class="tools"><input class="search" id="search" placeholder="Search customer or item"><button class="btn" id="newOrder">＋ New sale</button></div></div>
+    <div class="tablewrap"><table><thead><tr><th>ORDER ID</th><th>CUSTOMER</th><th>ITEM</th><th>QTY</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <div class="footer">Campus Corner · School activity demo · Data saved in this browser</div>
+</main>
+</div>
+<div class="backdrop" id="backdrop"><form class="modal" id="orderForm"><h2>Record a sale</h2>
+<label>Customer name<input id="customer" placeholder="Student or walk-in" maxlength="60"></label>
+<label>Product<select id="product"><option value="Notebook">Notebook · ₱35</option><option value="Pencil">Pencil · ₱8</option><option value="Ballpen">Ballpen · ₱12</option><option value="Ruler">Ruler · ₱15</option><option value="Eraser">Eraser · ₱10</option></select></label>
+<label>Quantity<input id="qty" type="number" min="1" step="1" required placeholder="Enter quantity"></label>
+<label>Payment method<select id="payment"><option>Cash</option><option>E-wallet</option><option>Card</option></select></label>
+<div class="hint" style="margin-top:13px">Total: <b id="estimate">₱0.00</b></div>
+<div class="actions"><button type="button" class="btn cancel" id="close">Cancel</button><button type="submit" class="btn">Save order</button></div>
+</form></div>
+<script>
+const $=id=>document.getElementById(id), productPrices={Notebook:35,Pencil:8,Ballpen:12,Ruler:15,Eraser:10};
+let orders=JSON.parse(localStorage.getItem('campus-corner-orders')||'[]');
+const peso=n=>'₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>new Date().toDateString();
+$('dateNow').textContent=new Date().toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+function updateEstimate(){$('estimate').textContent=peso((Number($('qty').value)||0)*productPrices[$('product').value])}
+$('qty').addEventListener('input',updateEstimate);$('product').addEventListener('change',updateEstimate);
+$('newOrder').onclick=()=>{$('backdrop').style.display='grid';updateEstimate()};
+$('close').onclick=()=>{$('backdrop').style.display='none'};
+$('backdrop').addEventListener('click',e=>{if(e.target===$('backdrop'))$('backdrop').style.display='none'});
+$('orderForm').addEventListener('submit',e=>{e.preventDefault();let q=Number($('qty').value),p=$('product').value;if(!Number.isInteger(q)||q<1){alert('Please enter a whole-number quantity.');return}
+orders.unshift({id:'CC-'+Date.now().toString().slice(-6),customer:$('customer').value.trim()||'Walk-in student',item:p,qty:q,total:q*productPrices[p],payment:$('payment').value,date:new Date().toISOString()});
+localStorage.setItem('campus-corner-orders',JSON.stringify(orders));$('orderForm').reset();$('backdrop').style.display='none';updateEstimate();render()});
+$('search').addEventListener('input',render);
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let revenue=orders.reduce((a,o)=>a+o.total,0),todayRevenue=orders.filter(o=>new Date(o.date).toDateString()===today()).reduce((a,o)=>a+o.total,0),count=orders.reduce((a,o)=>a+o.qty,0);
+$('todaySales').textContent=peso(todayRevenue);$('totalSales').textContent=peso(revenue);$('itemsSold').textContent=count;$('orderCount').textContent=orders.length;
+let term=$('search').value.toLowerCase(),filtered=orders.filter(o=>(o.customer+' '+o.item+' '+o.id).toLowerCase().includes(term));
+$('rows').innerHTML=filtered.length?filtered.map(o=>`<tr><td><b>${safe(o.id)}</b></td><td>${safe(o.customer)}</td><td>${safe(o.item)}</td><td>${o.qty}</td><td><b>${peso(o.total)}</b></td><td><span class="pill">Completed</span></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No sales yet. Click “New sale” to add your first order.</td></tr>';
+let names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],now=new Date(),start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0);
+let vals=names.map((_,i)=>{let d=new Date(start);d.setDate(start.getDate()+i);return orders.filter(o=>new Date(o.date).toDateString()===d.toDateString()).reduce((a,o)=>a+o.total,0)}),max=Math.max(...vals,1);
+$('chart').innerHTML=vals.map((v,i)=>`<div class="chartcol"><div class="bar ${i===(now.getDay()+6)%7?'today':''}" style="height:${Math.max(5,v/max*100)}%" title="${peso(v)}"></div><span>${names[i]}</span></div>`).join('')}
+render();
+</script>
+</body>
+</html>
